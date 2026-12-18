@@ -19,7 +19,7 @@ def load_model(model_name: str = DEFAULT_MODEL_NAME) -> Any:
     """Load and cache a causal language model from Hugging Face."""
     from transformers import AutoModelForCausalLM
 
-    return AutoModelForCausalLM.from_pretrained(model_name)
+    return AutoModelForCausalLM.from_pretrained(model_name, use_safetensors=True)
 
 
 def generate_text(

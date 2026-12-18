@@ -1,6 +1,26 @@
 from src import model
 
 
+def test_load_model_uses_safe_tensors(monkeypatch):
+    from transformers import AutoModelForCausalLM
+
+    calls = {}
+
+    def fake_from_pretrained(model_name, **kwargs):
+        calls["model_name"] = model_name
+        calls.update(kwargs)
+        return "loaded model"
+
+    monkeypatch.setattr(
+        AutoModelForCausalLM,
+        "from_pretrained",
+        staticmethod(fake_from_pretrained),
+    )
+
+    assert model.load_model("test-safe-model") == "loaded model"
+    assert calls == {"model_name": "test-safe-model", "use_safetensors": True}
+
+
 def test_generate_text_returns_text(monkeypatch):
     class FakeTokenizer:
         eos_token_id = 0

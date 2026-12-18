@@ -8,8 +8,9 @@ def _validate_issue(issue: str) -> str:
 
 
 def prompt_v1(issue: str) -> str:
-    # TODO: STUDENT IMPLEMENT
-    pass
+    """Build a concise prompt for direct issue analysis."""
+    issue = _validate_issue(issue)
+    return f"Analyze this software issue and suggest a fix.\n\nIssue: {issue}"
 
 
 def prompt_v2(issue: str) -> str:
